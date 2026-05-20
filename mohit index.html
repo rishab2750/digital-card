@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohit Goswami - Digital Business Card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f7f5f0;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        /* Card Container Wrapper */
+        .card-container {
+            background-color: #fdfbf7;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 40px;
+            padding: 35px 25px 25px 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f1ece1;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Profile Ring and Monogram */
+        .profile-monogram {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background-color: #fdfbf7;
+            border: 2px solid #dfcfb7;
+            outline: 6px solid #f6eedf;
+            margin: 10px auto 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #bfa37a;
+        }
+
+        /* Typography */
+        .profile-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.95rem;
+            color: #1a1a1a;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .profile-subtitle {
+            font-size: 0.72rem;
+            color: #9c927f;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        /* Scan Badge */
+        .scan-badge {
+            display: inline-block;
+            background-color: #f7f1e3;
+            color: #a48a62;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 5px 16px;
+            border-radius: 20px;
+            margin-bottom: 35px;
+            border: 1px solid #efe5cc;
+        }
+
+        /* Links List Layout */
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 35px;
+        }
+
+        /* Individual Rounded Link Item */
+        .link-item {
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 18px;
+            border: 1px solid #f1ede4;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.015);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .link-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(191, 163, 122, 0.1);
+        }
+
+        /* Icon Container Box with Pastel Custom Colors */
+        .icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            margin-right: 18px;
+        }
+
+        .link-text {
+            font-size: 0.95rem;
+            color: #333333;
+            font-weight: 500;
+        }
+
+        /* Colors Matching the Original App Look */
+        .bg-call { background-color: #effbf4; color: #3fa367; }
+        .bg-whatsapp { background-color: #effbf4; color: #3fa367; }
+        .bg-whatsapp-group { background-color: #eafaf1; color: #128c7e; }
+        .bg-instagram { background-color: #ffeef2; color: #e94b76; }
+        .bg-location { background-color: #fff3ea; color: #e67e22; }
+        .bg-save { background-color: #f2effb; color: #705ec7; }
+
+        /* Footer Branding */
+        .footer-brand {
+            font-size: 0.7rem;
+            color: #b5aba0;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand span {
+            color: #bfa37a;
+            font-weight: 600;
+        }
+
+        .dot-pagination {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #e5dec9;
+        }
+
+        .dot.active {
+            background-color: #bfa37a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="profile-monogram">M</div>
+        
+        <h1 class="profile-name">Mohit Goswami</h1>
+        <p class="profile-subtitle">Digital Business Card</p>
+        
+        <div class="scan-badge">• Scans: 2</div>
+
+        <div class="links-list">
+            
+            <a href="tel:+918529940664" class="link-item">
+                <div class="icon-box bg-call"><i class="fa-solid fa-phone"></i></div>
+                <span class="link-text">Call</span>
+            </a>
+
+            <a href="https://wa.me/918529940664" target="_blank" class="link-item">
+                <div class="icon-box bg-whatsapp"><i class="fa-regular fa-comment-dots"></i></div>
+                <span class="link-text">WhatsApp Chat</span>
+            </a>
+
+            <a href="https://chat.whatsapp.com/YOUR_GROUP_INVITE_CODE" target="_blank" class="link-item">
+                <div class="icon-box bg-whatsapp-group"><i class="fa-brands fa-whatsapp"></i></div>
+                <span class="link-text">WhatsApp Group</span>
+            </a>
+
+            <a href="https://instagram.com/mohit__2692" target="_blank" class="link-item">
+                <div class="icon-box bg-instagram"><i class="fa-brands fa-instagram"></i></div>
+                <span class="link-text">Instagram</span>
+            </a>
+
+            <a href="#" target="_blank" class="link-item">
+                <div class="icon-box bg-location"><i class="fa-solid fa-location-pin"></i></div>
+                <span class="link-text">Location</span>
+            </a>
+
+            <a href="#" class="link-item">
+                <div class="icon-box bg-save"><i class="fa-solid fa-floppy-disk"></i></div>
+                <span class="link-text">Save Contact</span>
+            </a>
+
+        </div>
+
+        <div class="footer-brand">Powered by <span>Vasuki NFC</span></div>
+        
+        <div class="dot-pagination">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+
+</body>
+</html>
